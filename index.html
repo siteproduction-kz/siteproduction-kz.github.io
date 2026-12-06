@@ -352,7 +352,7 @@ const loadPublic = async () => {
     if (rated.length) {
       const avg = (rated.reduce((s, r) => s + r.rating, 0) / rated.length).toFixed(1).replace(".", ",");
       $("#rvSum").innerHTML = `<b>${avg}</b><span>из 10 · ${rated.length} ${word(rated.length)}</span>`; $("#rvSum").hidden = false;
-      const hr = $("#heroRating"); hr.innerHTML = `<span style="color:var(--star)">★</span><b>${avg}</b> из 10 — ${rated.length} ${word(rated.length)} клиентов`; hr.hidden = false;
+      const hr = $("#heroRating"); hr.innerHTML = `<span style="color:var(--star)">★</span><b>${avg}</b> из 10 · ${rated.length} ${word(rated.length)}`; hr.hidden = false;
     } else { $("#rvSum").hidden = true; $("#heroRating").hidden = true; }
   } catch (e) { console.warn(e); }
 };
