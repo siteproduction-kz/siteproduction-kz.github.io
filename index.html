@@ -2,31 +2,584 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Site Production — сайты для бизнеса Алматы</title>
-<meta name="description" content="Сайты для малого бизнеса Алматы за 3 дня: запись в WhatsApp, ссылка на 2ГИС, обслуживание по подписке.">
-<meta name="theme-color" content="#14161B">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Site Production — сайты для малого бизнеса Алматы</title>
+<meta name="description" content="Сайты для салонов, барбершопов, клиник и кафе Алматы: запись в WhatsApp, ссылка на 2ГИС, удобно с телефона. Готово за 3 дня, обслуживание по подписке.">
+<meta name="theme-color" content="#14161b">
+<meta property="og:title" content="Site Production — сайты для бизнеса Алматы">
+<meta property="og:description" content="Сайт, с которого клиенты записываются в WhatsApp. Готово за 3 дня.">
+<meta property="og:image" content="https://siteproduction-kz.github.io/share.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5b2e'/%3E%3Cpath d='M9 21l7-11 7 11' stroke='%2314161b' stroke-width='3.2' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;600;700&family=Commissioner:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
 <style>
-  body{margin:0;min-height:100svh;display:grid;place-items:center;background:#14161B;color:#f3f1ec;font:400 17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-  main{max-width:640px;padding:40px 24px}
-  h1{font-size:clamp(36px,7vw,56px);line-height:1.05;margin:0 0 20px;letter-spacing:-.02em}
-  h1 span{color:#FF5B2E}
-  p{color:#b9b6ae;margin:0 0 32px}
-  a{display:inline-flex;align-items:center;gap:10px;background:#FF5B2E;color:#14161B;text-decoration:none;font-weight:600;padding:16px 24px;transition:transform .15s}
-  a:active{transform:scale(.97)}
-  small{display:block;margin-top:28px;color:#9d9a92}
+:root{
+  --ink:#14161b; --ink2:#1d2027; --ink3:#272b34; --paper:#eef0f3; --paper2:#e1e5ea;
+  --orange:#ff5b2e; --orange2:#ff7a52; --text:#f3f1ec; --dim:#a9a69e; --muted:#5d5a53;
+  --line:rgba(20,22,27,.14); --line-d:rgba(243,241,236,.14);
+  --head:"Geologica","Commissioner",system-ui,sans-serif; --sans:"Commissioner",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1); --pad:clamp(20px,5vw,72px); --max:1320px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+::selection{background:var(--orange);color:var(--ink)}
+:focus-visible{outline:2.5px solid var(--orange);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+section{scroll-margin-top:72px}
+.dark{background:var(--ink);color:var(--text)}
+h2.big{font:700 clamp(38px,5.4vw,80px)/1 var(--head);letter-spacing:-.045em}
+h2.big em{font-style:normal;color:#cf3f14}
+.dark h2.big em{color:var(--orange)}
+.lead{font-size:19px;color:var(--muted);max-width:540px}
+.dark .lead{color:var(--dim)}
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:58px;padding:0 28px;border-radius:12px;border:0;cursor:pointer;
+  background:var(--orange);color:var(--ink);font:600 17px/1 var(--sans);transition:transform .16s var(--ease),background .25s}
+.btn:hover{background:var(--orange2)}
+.btn:active{transform:scale(.97)}
+.btn svg{transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn--ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn--ghost:hover{background:rgba(255,255,255,.08)}
+.paper .btn--ghost:hover,.btn--ghost.on-paper:hover{background:rgba(20,22,27,.06)}
+.btn--ink{background:var(--ink);color:var(--text)}
+.btn--ink:hover{background:var(--ink3)}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.ulink{display:inline-flex;align-items:center;gap:10px;font-weight:600;padding-bottom:3px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat;transition:background-size .45s var(--ease)}
+.ulink:hover{background-size:30% 1.5px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;background:var(--ink);transition:background .35s,box-shadow .35s}
+.nav.solid{background:rgba(20,22,27,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line-d)}
+.nav .wrap{display:flex;align-items:center;gap:36px;height:72px;color:var(--text)}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px/1 var(--head);letter-spacing:-.03em}
+.logo b{color:var(--orange)}
+.nav ul{display:flex;gap:28px;list-style:none;margin-left:auto;font-size:15px}
+.nav ul a{color:var(--dim);transition:color .2s}
+.nav ul a:hover{color:var(--text)}
+.nav .btn{height:44px;padding:0 18px;font-size:15px;border-radius:10px;white-space:nowrap}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 72px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,80px);align-items:center;width:100%}
+.hero__k{font-size:15px;color:var(--dim)}
+.hero h1{font:700 clamp(40px,4.7vw,72px)/1 var(--head);letter-spacing:-.045em;margin:20px 0 26px}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero .lead{color:#c4c1b9}
+.hero__cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:54px;border-top:1px solid var(--line-d)}
+.facts div{padding:18px 16px 0 0}
+.facts div+div{padding-left:18px;border-left:1px solid var(--line-d)}
+.facts b{display:block;font:700 26px/1 var(--head);letter-spacing:-.04em;white-space:nowrap}
+.facts span{display:block;font-size:14px;color:var(--dim);margin-top:8px}
+.phones{position:relative;height:min(640px,72svh);display:flex;justify-content:center;align-items:center}
+.phone{position:absolute;width:min(250px,19vw);aspect-ratio:390/844;border-radius:34px;padding:9px;background:#0b0c0f;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 80px -30px rgba(0,0,0,.8);transition:transform 1.2s var(--ease),opacity 1s}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:26px}
+.phone:nth-child(1){transform:translateX(-62%) rotate(-7deg) scale(.9)}
+.phone:nth-child(2){z-index:2}
+.phone:nth-child(3){transform:translateX(62%) rotate(7deg) scale(.9)}
+.js .phone{opacity:0}
+.js .phone:nth-child(1){transform:translateX(-20%) rotate(0) scale(.86)}
+.js .phone:nth-child(3){transform:translateX(20%) rotate(0) scale(.86)}
+.js .phone:nth-child(2){transform:translateY(30px)}
+.loaded .phone{opacity:1}
+.loaded .phone:nth-child(1){transform:translateX(-62%) rotate(-7deg) scale(.9);transition-delay:.25s}
+.loaded .phone:nth-child(3){transform:translateX(62%) rotate(7deg) scale(.9);transition-delay:.25s}
+.loaded .phone:nth-child(2){transform:none}
+.js .up{opacity:0;transform:translateY(22px)}
+.loaded .up{opacity:1;transform:none;transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.loaded .up.u2{transition-delay:.12s}.loaded .up.u3{transition-delay:.24s}
+
+/* works */
+.works{padding:clamp(96px,14vh,160px) 0}
+.work{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(28px,4vw,64px);align-items:center;padding:56px 0;border-top:1px solid var(--line)}
+.work:first-of-type{margin-top:56px}
+.work:nth-of-type(even) .shot{order:2}
+.shot{position:relative;display:block}
+.browser{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(20,22,27,.45);transition:transform .5s var(--ease)}
+.browser i{display:flex;gap:6px;padding:11px 14px;background:var(--paper2)}
+.browser i::before{content:"";width:9px;height:9px;border-radius:50%;background:#c3c9d1;box-shadow:15px 0 #c3c9d1,30px 0 #c3c9d1}
+.browser img{width:100%;aspect-ratio:1200/750;object-fit:cover;object-position:top;transition:transform .8s var(--ease)}
+.shot .mini{position:absolute;right:-14px;bottom:-28px;width:22%;border-radius:18px;padding:5px;background:#0b0c0f;box-shadow:0 24px 40px -18px rgba(0,0,0,.6);transition:transform .6s var(--ease)}
+.shot .mini img{border-radius:14px;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.shot:hover .browser{transform:translateY(-3px)}
+.shot:hover .browser img{transform:scale(1.02)}
+.shot:hover .mini{transform:translateY(-8px)}
+.work__n{font:600 15px/1 var(--sans);color:var(--muted)}
+.work h3{font:700 clamp(30px,3vw,44px)/1.05 var(--head);letter-spacing:-.04em;margin:14px 0 6px}
+.work .trade{color:var(--orange);font-weight:600;color:#c73d16}
+.work p{color:var(--muted);margin:18px 0 28px;max-width:420px;font-size:18px}
+.work ul{list-style:none;margin:22px 0 28px;border-top:1px solid var(--line)}
+.work li{padding:11px 0;border-bottom:1px solid var(--line);font-size:16px;display:flex;gap:12px}
+.work li::before{content:"";flex:none;width:7px;height:7px;margin-top:9px;border-radius:2px;background:var(--orange)}
+
+/* what you get */
+.get{padding:clamp(96px,14vh,160px) 0}
+.get__grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:64px;border-top:1px solid var(--line-d)}
+.get__grid div{padding:34px 32px 34px 0;border-bottom:1px solid var(--line-d)}
+.get__grid div:not(:nth-child(3n+1)){padding-left:32px;border-left:1px solid var(--line-d)}
+.get__grid svg{color:var(--orange)}
+.get h3{font:600 21px/1.25 var(--head);letter-spacing:-.02em;margin:22px 0 10px}
+.get p{color:var(--dim);font-size:16px}
+
+/* steps */
+.how{padding:clamp(96px,14vh,160px) 0}
+.how .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,110px)}
+.steps{list-style:none}
+.step{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:30px 0;border-top:1px solid var(--line)}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step b{font:700 56px/1 var(--head);letter-spacing:-.06em;color:var(--orange)}
+.step h3{font:600 22px/1.25 var(--head);letter-spacing:-.02em}
+.step p{color:var(--muted);margin-top:8px}
+
+/* price */
+.price{padding:0 0 clamp(96px,14vh,160px)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px}
+.plan{border-radius:18px;padding:clamp(28px,3.4vw,48px);background:var(--paper2)}
+.plan.dark{background:var(--ink)}
+.plan h3{font:600 20px/1.3 var(--head)}
+.plan .sum{font:700 clamp(44px,4.6vw,68px)/1 var(--head);letter-spacing:-.05em;margin:22px 0 6px}
+.plan .per{color:var(--muted)}
+.plan.dark .per{color:var(--dim)}
+.plan ul{list-style:none;margin:30px 0 0;border-top:1px solid var(--line)}
+.plan.dark ul{border-color:var(--line-d)}
+.plan li{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;display:flex;gap:12px}
+.plan.dark li{border-color:var(--line-d)}
+.plan li::before{content:"✓";color:#c73d16;font-weight:700}
+.plan.dark li::before{color:var(--orange)}
+.price__note{margin-top:24px;color:var(--muted);font-size:15px}
+
+/* reviews */
+.reviews{padding:clamp(96px,14vh,160px) 0}
+.rv-list{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.rv-list:empty{display:none}
+.quote{background:var(--ink2);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:22px}
+.quote p{font-size:18px;line-height:1.55;color:var(--text)}
+.quote footer{margin-top:auto;font-size:15px;color:var(--dim)}
+.quote footer b{display:block;color:var(--text);font-weight:600}
+.rv-empty{margin-top:48px;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;padding:36px 0;border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d)}
+.rv-empty p{font:600 clamp(20px,2vw,26px)/1.35 var(--head);letter-spacing:-.02em;max-width:640px}
+.rv-cta{margin-top:36px}
+.rv-admin{margin-top:56px;border-top:1px solid var(--line-d);padding-top:28px}
+.rv-admin h3{font:600 18px/1.3 var(--head);color:var(--orange);margin-bottom:16px}
+.rv-admin .quote{margin-bottom:12px}
+.rv-admin .row{display:flex;gap:10px;flex-wrap:wrap}
+.rv-admin .btn{height:44px;padding:0 18px;font-size:15px}
+
+/* dialog */
+dialog{margin:auto;border:0;border-radius:20px;padding:0;width:min(480px,calc(100vw - 24px));background:var(--paper);color:var(--ink);box-shadow:0 40px 100px -20px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(10,11,14,.7);backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .35s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.dlg{padding:clamp(24px,4vw,40px);display:grid;gap:18px}
+.dlg h3{font:700 28px/1.1 var(--head);letter-spacing:-.04em;padding-right:40px}
+.dlg p.s{color:var(--muted);font-size:16px}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.x:hover{background:rgba(20,22,27,.07)}
+.tabs{display:flex;gap:6px;background:var(--paper2);padding:5px;border-radius:12px}
+.tabs button{flex:1;height:42px;border:0;border-radius:9px;background:transparent;cursor:pointer;font-weight:600;font-size:15px;color:var(--muted);transition:background .25s,color .25s}
+.tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.fld label{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:8px}
+.fld input,.fld textarea{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:13px 14px;font-size:17px;outline:none;transition:border-color .2s}
+.fld textarea{min-height:130px;resize:vertical;line-height:1.5}
+.fld input:focus,.fld textarea:focus{border-color:var(--ink)}
+.fld small{display:block;text-align:right;font-size:13px;color:var(--muted);margin-top:4px}
+.err{color:#b3261e;font-size:15px}
+.err:empty{display:none}
+.ok{background:#e4f1e4;color:#1f5b2a;border-radius:10px;padding:14px 16px;font-size:16px}
+.dlg .btn{width:100%}
+.linkbtn{border:0;background:none;cursor:pointer;font-size:15px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;justify-self:start;padding:4px 0}
+.linkbtn:hover{color:var(--ink)}
+.who{font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* faq */
+.faq{padding:clamp(96px,14vh,160px) 0}
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,110px)}
+.qa{border-bottom:1px solid var(--line)}
+.qa:first-child{border-top:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:24px 0;font:600 clamp(18px,1.5vw,21px)/1.35 var(--head);letter-spacing:-.01em}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary i{flex:none;width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;transition:transform .4s var(--ease),background .3s}
+.qa[open] summary i{transform:rotate(45deg);background:var(--orange);box-shadow:none}
+.qa p{padding:0 0 24px;color:var(--muted);max-width:620px}
+
+/* contact */
+.contact{padding:clamp(110px,16vh,180px) 0 clamp(80px,12vh,140px);text-align:center}
+.contact h2{font:700 clamp(44px,7vw,112px)/.95 var(--head);letter-spacing:-.055em}
+.contact h2 em{font-style:normal;color:var(--orange)}
+.contact .lead{margin:28px auto 40px}
+.contact .btn{height:66px;padding:0 36px;font-size:18px}
+footer.site{background:var(--ink);color:var(--dim);font-size:14px;padding:28px 0 calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--line-d)}
+footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s!important}.d2{transition-delay:.16s!important}
+
+@media (max-width:1000px){
+  .nav ul{display:none}
+  .nav .btn{margin-left:auto}
+  .hero{padding-top:104px}
+  .hero .wrap{grid-template-columns:1fr}
+  .phones{height:480px;order:2}
+  .phone{width:200px}
+  .work{grid-template-columns:1fr}
+  .work:nth-of-type(even) .shot{order:0}
+  .get__grid{grid-template-columns:1fr 1fr}
+  .get__grid div,.get__grid div:not(:nth-child(3n+1)){padding:28px 20px 28px 0;border-left:0}
+  .get__grid div:nth-child(even){padding-left:20px;border-left:1px solid var(--line-d)}
+  .how .wrap,.faq .wrap{grid-template-columns:1fr}
+  .plans,.rv-list{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .hero__cta .btn{flex:1 1 100%}
+  .facts b{font-size:18px}
+  .facts div+div{padding-left:12px}
+  .phones{height:400px}
+  .phone{width:168px;border-radius:26px;padding:7px}
+  .phone img{border-radius:20px}
+  .shot .mini{right:-6px;width:26%}
+  .get__grid{grid-template-columns:1fr}
+  .get__grid div,.get__grid div:nth-child(even){padding:26px 0;border-left:0}
+  .step{grid-template-columns:64px 1fr}
+  .step b{font-size:40px}
+  .contact .btn{width:100%}
+  .nav .long{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+  .js .rv,.js .up,.js .phone{opacity:1!important}
+  .js .rv,.js .up{transform:none!important}
+}
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<main>
-  <h1>Site <span>Production</span></h1>
-  <p>Сайты для малого бизнеса Алматы за 3 дня: удобно с телефона, запись в WhatsApp, ссылка на 2ГИС. Обслуживание по подписке.</p>
-  <div style="display:flex;flex-wrap:wrap;gap:12px">
-    <a href="barbershop/">Барбершоп «Шебер» →</a>
-    <a href="beauty/">Салон красоты «Ажар» →</a>
-    <a href="dental/">Стоматология «Тамыр» →</a>
+<!-- Сайт-визитка Site Production. Номер WhatsApp, цены и ключи Firebase — в блоке BIZ внизу. -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ff5b2e"/><path d="M9 21l7-11 7 11" stroke="#14161b" stroke-width="3.2" fill="none" stroke-linejoin="round"/></svg>Site <b>Production</b></a>
+    <ul>
+      <li><a href="#works">Работы</a></li>
+      <li><a href="#price">Цены</a></li>
+      <li><a href="#reviews">Отзывы</a></li>
+    </ul>
+    <a class="btn wa" target="_blank" rel="noopener">Написать<span class="long"> в WhatsApp</span></a>
   </div>
-  <small>Страница с примерами работ скоро появится.</small>
+</header>
+
+<main id="top">
+  <section class="hero dark" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div>
+        <p class="hero__k up">Сайты для малого бизнеса Алматы</p>
+        <h1 id="hero-h" class="up u2">Сайт, с которого клиенты <em>записываются сами</em></h1>
+        <p class="lead up u2">Для салонов, барбершопов, клиник и кафе. Цены, мастера и адрес на одной странице, а кнопка «Записаться» открывает ваш WhatsApp с готовым сообщением.</p>
+        <div class="hero__cta up u3">
+          <a class="btn wa" target="_blank" rel="noopener" data-msg="Здравствуйте! Хочу сайт для своего бизнеса.">Обсудить сайт<svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></a>
+          <a class="btn btn--ghost" href="#works">Посмотреть работы</a>
+        </div>
+        <div class="facts up u3">
+          <div><b>3 дня</b><span>от фото до готового сайта</span></div>
+          <div><b data-assumed id="fPrice">от 60 000 ₸</b><span>сайт под ключ</span></div>
+          <div><b data-assumed id="fSub">15 000 ₸</b><span>в месяц: правки и хостинг</span></div>
+        </div>
+      </div>
+      <div class="phones" aria-hidden="true">
+        <div class="phone"><img src="img/beauty-phone.jpg" alt=""></div>
+        <div class="phone"><img src="img/barbershop-phone.jpg" alt=""></div>
+        <div class="phone"><img src="img/dental-phone.jpg" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="works" id="works" aria-labelledby="works-h">
+    <div class="wrap">
+      <div class="head-row">
+        <h2 class="big rv" id="works-h">Наши <em>работы</em></h2>
+        <p class="lead rv d1">Три демо-сайта для разных видов бизнеса. Откройте любой с телефона: все кнопки работают.</p>
+      </div>
+
+      <article class="work">
+        <a class="shot rv" href="barbershop/" aria-label="Открыть сайт барбершопа «Шебер»">
+          <div class="browser"><i></i><img src="img/barbershop-desk.jpg" alt="Первый экран сайта барбершопа «Шебер»" loading="lazy"></div>
+          <div class="mini"><img src="img/barbershop-phone.jpg" alt="" loading="lazy"></div>
+        </a>
+        <div class="rv d1">
+          <span class="work__n">01</span>
+          <h3>«Шебер»</h3>
+          <span class="trade">Барбершоп</span>
+          <p>Клиент выбирает стрижку в прайсе, мастера и время, а запись приходит в WhatsApp.</p>
+          <a class="btn btn--ink" href="barbershop/">Открыть сайт</a>
+        </div>
+      </article>
+
+      <article class="work">
+        <a class="shot rv" href="beauty/" aria-label="Открыть сайт салона «Ажар»">
+          <div class="browser"><i></i><img src="img/beauty-desk.jpg" alt="Первый экран сайта салона красоты «Ажар»" loading="lazy"></div>
+          <div class="mini"><img src="img/beauty-phone.jpg" alt="" loading="lazy"></div>
+        </a>
+        <div class="rv d1">
+          <span class="work__n">02</span>
+          <h3>«Ажар»</h3>
+          <span class="trade">Салон красоты</span>
+          <p>Клиентка собирает несколько услуг сразу, видит итоговую сумму и записывается в один клик.</p>
+          <a class="btn btn--ink" href="beauty/">Открыть сайт</a>
+        </div>
+      </article>
+
+      <article class="work">
+        <a class="shot rv" href="dental/" aria-label="Открыть сайт стоматологии «Тамыр»">
+          <div class="browser"><i></i><img src="img/dental-desk.jpg" alt="Первый экран сайта стоматологии «Тамыр»" loading="lazy"></div>
+          <div class="mini"><img src="img/dental-phone.jpg" alt="" loading="lazy"></div>
+        </a>
+        <div class="rv d1">
+          <span class="work__n">03</span>
+          <h3>«Тамыр»</h3>
+          <span class="trade">Стоматология</span>
+          <p>Пациент выбирает, что его беспокоит, и сразу видит цену, врача и кнопку записи.</p>
+          <a class="btn btn--ink" href="dental/">Открыть сайт</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div>
+        <h2 class="big rv" id="how-h">Как мы <em>работаем</em></h2>
+        <p class="lead rv d1" style="margin-top:24px">Вы не платите, пока не увидите сайт со своим названием.</p>
+      </div>
+      <ol class="steps">
+        <li class="step rv"><b>01</b><div><h3>Показываем демо бесплатно</h3><p>Собираем черновик сайта с вашим названием, ценами и адресом из 2ГИС. Смотрите с телефона и решаете.</p></div></li>
+        <li class="step rv d1"><b>02</b><div><h3>Вы присылаете фото и правки</h3><p>Фото работ, мастера, актуальный прайс. Всё через WhatsApp, без созвонов и встреч.</p></div></li>
+        <li class="step rv d2"><b>03</b><div><h3>Через 3 дня сайт работает</h3><p>Домен оформляем на вас. Дальше по подписке меняем цены, фото и акции, когда попросите.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="price" id="price" aria-labelledby="price-h">
+    <div class="wrap">
+      <h2 class="big rv" id="price-h">Цены <em>заранее</em></h2>
+      <div class="plans">
+        <div class="plan rv">
+          <h3>Сайт под ключ</h3>
+          <p class="sum" data-assumed id="pSite">от 60 000 ₸</p>
+          <p class="per">один раз</p>
+          <ul><li>Дизайн под ваш бизнес</li><li>Запись в WhatsApp и ссылка на 2ГИС</li><li>Подключение домена</li><li>Готово за 3 дня</li></ul>
+        </div>
+        <div class="plan dark rv d1">
+          <h3>Обслуживание</h3>
+          <p class="sum" data-assumed id="pSub">15 000 ₸</p>
+          <p class="per">в месяц</p>
+          <ul><li>Хостинг: сайт всегда открывается</li><li>Новые цены, фото и акции</li><li>Ответ в WhatsApp в течение дня</li><li>Можно отменить в любой момент</li></ul>
+        </div>
+      </div>
+      <p class="price__note">Домен (адрес сайта) оплачивается отдельно, обычно 5–10 тысяч ₸ в год, и оформляется на вас.</p>
+    </div>
+  </section>
+
+  <section class="reviews dark" id="reviews" aria-labelledby="reviews-h">
+    <div class="wrap">
+      <div class="head-row">
+        <h2 class="big rv" id="reviews-h">Отзывы <em>клиентов</em></h2>
+        <p class="lead rv d1">Отзывы оставляют наши клиенты после заказа. Нужна только почта.</p>
+      </div>
+      <div class="rv-list" id="rvList"></div>
+      <div class="rv-empty" id="rvEmpty"><p>Работали с нами? Расскажите, как всё прошло.</p><button class="btn" type="button" data-open-review>Оставить отзыв</button></div>
+      <div class="rv-cta" id="rvCta" hidden><button class="btn btn--ghost" type="button" data-open-review>Оставить отзыв</button></div>
+      <div class="rv-admin" id="rvAdmin" hidden><h3>На проверке (видите только вы)</h3><div id="rvPending"></div></div>
+    </div>
+  </section>
+
+  <section class="contact dark" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 class="rv" id="contact-h">Покажем ваш сайт <em>бесплатно</em></h2>
+      <p class="lead rv d1">Напишите название вашего бизнеса, и мы соберём демо с вашими ценами и адресом.</p>
+      <a class="btn wa rv d2" target="_blank" rel="noopener" data-msg="Здравствуйте! Хочу посмотреть демо сайта для своего бизнеса. Название: ">Написать в WhatsApp<svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></a>
+    </div>
+  </section>
 </main>
+<footer class="site"><div class="wrap"><span>© 2026 Site Production · Алматы</span><span>Фото в демо-сайтах: Unsplash</span></div></footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <button class="x" type="button" data-close aria-label="Закрыть"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.8"/></svg></button>
+  <div class="dlg" id="dlgBody"></div>
+</dialog>
+
+<script>
+/* ======== ДАННЫЕ — меняем здесь ======== */
+const BIZ = {
+  whatsapp: "77779903067",          // номер WhatsApp Business без +
+  priceSite: "от 60 000 ₸",
+  priceSub: "15 000 ₸",
+  // ключи веб-приложения Firebase (не секретные: защита — в правилах базы)
+  firebase: {
+    apiKey: "AIzaSyBMz7VsilGpyEPil2er9Hnxe4Wqju6o6_E",
+    authDomain: "siteproduction-kz.firebaseapp.com",
+    projectId: "siteproduction-kz",
+    storageBucket: "siteproduction-kz.firebasestorage.app",
+    messagingSenderId: "510305216126",
+    appId: "1:510305216126:web:403a847fa5949bd42e1a2f",
+  },
+  admins: [],                        // UID владельца: он видит и одобряет отзывы
+};
+/* ======================================== */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const wa = t => `https://wa.me/${BIZ.whatsapp}?text=${encodeURIComponent(t)}`;
+$$(".wa").forEach(a => a.href = wa(a.dataset.msg || "Здравствуйте! Хочу сайт для своего бизнеса."));
+$("#fPrice").textContent = $("#pSite").textContent = BIZ.priceSite;
+$("#fSub").textContent = $("#pSub").textContent = BIZ.priceSub;
+
+const go = () => document.body.classList.add("loaded");
+addEventListener("load", go); setTimeout(go, 1200);
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .12, rootMargin: "0px 0px -6% 0px"});
+$$(".rv").forEach(el => io.observe(el));
+const nav = $("#nav");
+const onScroll = () => nav.classList.toggle("solid", scrollY > 30);
+addEventListener("scroll", onScroll, {passive: true}); onScroll();
+</script>
+
+<script type="module">
+/* ======== Отзывы: регистрация по почте + проверка перед публикацией ======== */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const dlg = $("#dlg"), body = $("#dlgBody");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const quote = r => `<blockquote class="quote"><p>«${esc(r.text)}»</p><footer><b>${esc(r.name)}</b>${esc(r.business || "")}</footer></blockquote>`;
+const open = html => { body.innerHTML = html; if (!dlg.open) dlg.showModal(); };
+dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
+
+const cfg = window.BIZ_FIREBASE || (typeof BIZ !== "undefined" ? BIZ.firebase : null);
+if (!cfg) {
+  $$("[data-open-review]").forEach(b => b.addEventListener("click", () => open(`<h3 id="dlgTitle">Отзывы скоро</h3><p class="s">Форма отзывов подключается. А пока напишите нам в WhatsApp — будем рады любому мнению.</p><a class="btn" href="${$(".wa").href}" target="_blank" rel="noopener">Написать в WhatsApp</a>`)));
+} else {
+  const V = "12.6.0", base = `https://www.gstatic.com/firebasejs/${V}/`;
+  const [{initializeApp}, A, F] = await Promise.all([import(base + "firebase-app.js"), import(base + "firebase-auth.js"), import(base + "firebase-firestore.js")]);
+  const app = initializeApp(cfg), auth = A.getAuth(app), db = F.getFirestore(app);
+  auth.languageCode = "ru";
+  const isAdmin = u => !!u && BIZ.admins.includes(u.uid);
+  const ERR = {
+    "auth/invalid-email": "Похоже, в адресе почты ошибка.",
+    "auth/email-already-in-use": "Эта почта уже зарегистрирована. Войдите на вкладке «Вход».",
+    "auth/weak-password": "Пароль должен быть не короче 6 символов.",
+    "auth/invalid-credential": "Неверная почта или пароль.",
+    "auth/wrong-password": "Неверная почта или пароль.",
+    "auth/user-not-found": "Такой почты нет. Зарегистрируйтесь.",
+    "auth/too-many-requests": "Слишком много попыток. Попробуйте через несколько минут.",
+    "auth/network-request-failed": "Нет связи с сервером. Проверьте интернет.",
+    "permission-denied": "Не получилось сохранить. Проверьте, что почта подтверждена.",
+  };
+  const msg = e => ERR[e?.code] || "Что-то пошло не так. Попробуйте ещё раз.";
+
+  // публичный список
+  const loadPublic = async () => {
+    try {
+      const snap = await F.getDocs(F.query(F.collection(db, "reviews"), F.where("approved", "==", true)));
+      const list = snap.docs.map(d => d.data()).sort((a, b) => (b.created?.seconds || 0) - (a.created?.seconds || 0));
+      $("#rvList").innerHTML = list.map(quote).join("");
+      $("#rvEmpty").hidden = list.length > 0; $("#rvCta").hidden = list.length === 0;
+    } catch (e) { console.warn(e); }
+  };
+  // очередь на проверку (только владелец)
+  const loadPending = async () => {
+    const u = auth.currentUser; $("#rvAdmin").hidden = !isAdmin(u); if (!isAdmin(u)) return;
+    const snap = await F.getDocs(F.query(F.collection(db, "reviews"), F.where("approved", "==", false)));
+    $("#rvPending").innerHTML = snap.empty ? `<p style="color:var(--dim)">Новых отзывов нет.</p>` :
+      snap.docs.map(d => `<div>${quote(d.data())}<div class="row" style="margin:-4px 0 20px"><button class="btn" data-approve="${d.id}">Опубликовать</button><button class="btn btn--ghost" data-del="${d.id}">Удалить</button></div></div>`).join("");
+  };
+  $("#rvPending").addEventListener("click", async e => {
+    const a = e.target.closest("[data-approve]"), d = e.target.closest("[data-del]");
+    if (a) await F.updateDoc(F.doc(db, "reviews", a.dataset.approve), {approved: true});
+    if (d && confirm("Удалить этот отзыв?")) await F.deleteDoc(F.doc(db, "reviews", d.dataset.del));
+    if (a || d) { loadPending(); loadPublic(); }
+  });
+
+  const who = u => `<div class="who"><span>Вы вошли: ${esc(u.email)}</span><button class="linkbtn" type="button" data-out>Выйти</button></div>`;
+  const showAuth = (tab = "reg") => {
+    open(`<h3 id="dlgTitle">${tab === "reg" ? "Регистрация" : "Вход"}</h3>
+      <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="${tab === "reg"}" data-tab="reg">Регистрация</button><button type="button" role="tab" aria-selected="${tab === "in"}" data-tab="in">Вход</button></div>
+      <p class="s">${tab === "reg" ? "Зарегистрируйтесь по почте, чтобы оставить отзыв. Мы пришлём письмо для подтверждения адреса." : "Войдите, чтобы оставить или посмотреть свой отзыв."}</p>
+      <form class="dlg" style="padding:0" id="fAuth" novalidate>
+        <div class="fld"><label for="aEmail">Почта</label><input id="aEmail" type="email" autocomplete="email" required></div>
+        <div class="fld"><label for="aPass">Пароль${tab === "reg" ? " (не короче 6 символов)" : ""}</label><input id="aPass" type="password" autocomplete="${tab === "reg" ? "new-password" : "current-password"}" minlength="6" required></div>
+        <p class="err" id="aErr"></p>
+        <button class="btn btn--ink" type="submit">${tab === "reg" ? "Зарегистрироваться" : "Войти"}</button>
+        ${tab === "in" ? `<button class="linkbtn" type="button" data-reset>Забыли пароль?</button>` : ""}
+      </form>`);
+    $("#aEmail").focus();
+    $$("[data-tab]").forEach(b => b.onclick = () => showAuth(b.dataset.tab));
+    const reset = $("[data-reset]");
+    if (reset) reset.onclick = async () => {
+      const em = $("#aEmail").value.trim(); if (!em) { $("#aErr").textContent = "Впишите почту, и мы пришлём ссылку для нового пароля."; return; }
+      try { await A.sendPasswordResetEmail(auth, em); $("#aErr").outerHTML = `<p class="ok">Если такая почта есть, письмо для смены пароля уже отправлено.</p>`; } catch (e) { $("#aErr").textContent = msg(e); }
+    };
+    $("#fAuth").onsubmit = async e => {
+      e.preventDefault(); const btn = e.submitter; btn.disabled = true; $("#aErr").textContent = "";
+      const em = $("#aEmail").value.trim(), pw = $("#aPass").value;
+      try {
+        if (tab === "reg") { const c = await A.createUserWithEmailAndPassword(auth, em, pw); await A.sendEmailVerification(c.user, {url: location.origin + location.pathname + "#reviews"}); }
+        else await A.signInWithEmailAndPassword(auth, em, pw);
+        route();
+      } catch (err) { $("#aErr").textContent = msg(err); btn.disabled = false; }
+    };
+  };
+  const showVerify = u => {
+    open(`<h3 id="dlgTitle">Подтвердите почту</h3>
+      <p class="s">Мы отправили письмо на <b>${esc(u.email)}</b>. Откройте его и нажмите на ссылку, затем вернитесь сюда. Если письма нет, проверьте папку «Спам».</p>
+      <p class="err" id="vErr"></p>
+      <button class="btn btn--ink" type="button" id="vDone">Я подтвердил почту</button>
+      <button class="linkbtn" type="button" id="vAgain">Отправить письмо ещё раз</button>${who(u)}`);
+    $("#vDone").onclick = async () => { await u.reload(); await u.getIdToken(true); if (auth.currentUser.emailVerified) route(); else $("#vErr").textContent = "Почта ещё не подтверждена. Нажмите на ссылку в письме."; };
+    $("#vAgain").onclick = async () => { try { await A.sendEmailVerification(u, {url: location.origin + location.pathname + "#reviews"}); $("#vErr").textContent = "Письмо отправлено ещё раз."; } catch (e) { $("#vErr").textContent = msg(e); } };
+  };
+  const showForm = async u => {
+    const mine = await F.getDoc(F.doc(db, "reviews", u.uid)).catch(() => null);
+    if (mine && mine.exists()) {
+      const r = mine.data();
+      open(`<h3 id="dlgTitle">Ваш отзыв</h3><p class="${r.approved ? "ok" : "s"}">${r.approved ? "Опубликован на сайте. Спасибо!" : "На проверке. Он появится на сайте после одобрения."}</p>${quote(r).replace('class="quote"', 'class="quote" style="background:#fff;color:var(--ink)"').replace(/color:var\(--text\)/g, "")}
+        <button class="linkbtn" type="button" id="rDel">Удалить мой отзыв</button>${who(u)}`);
+      $(".dlg .quote p").style.color = "var(--ink)";
+      $("#rDel").onclick = async () => { if (confirm("Удалить ваш отзыв?")) { await F.deleteDoc(F.doc(db, "reviews", u.uid)); loadPublic(); showForm(u); } };
+      return;
+    }
+    open(`<h3 id="dlgTitle">Ваш отзыв</h3><p class="s">Отзыв появится на сайте после проверки. Почту мы не показываем.</p>
+      <form class="dlg" style="padding:0" id="fRev" novalidate>
+        <div class="fld"><label for="rName">Имя</label><input id="rName" maxlength="60" autocomplete="given-name" required></div>
+        <div class="fld"><label for="rBiz">Ваш бизнес (необязательно)</label><input id="rBiz" maxlength="80" placeholder="Например: барбершоп «Шебер»"></div>
+        <div class="fld"><label for="rText">Отзыв</label><textarea id="rText" maxlength="800" required></textarea><small id="rCount">0 / 800</small></div>
+        <p class="err" id="rErr"></p>
+        <button class="btn btn--ink" type="submit">Отправить отзыв</button>
+      </form>${who(u)}`);
+    $("#rName").focus();
+    $("#rText").oninput = e => $("#rCount").textContent = `${e.target.value.length} / 800`;
+    $("#fRev").onsubmit = async e => {
+      e.preventDefault();
+      const name = $("#rName").value.trim(), business = $("#rBiz").value.trim(), text = $("#rText").value.trim();
+      if (!name) { $("#rErr").textContent = "Напишите имя."; return; }
+      if (text.length < 10) { $("#rErr").textContent = "Напишите хотя бы пару предложений."; return; }
+      const btn = e.submitter; btn.disabled = true;
+      try {
+        await F.setDoc(F.doc(db, "reviews", u.uid), {uid: u.uid, name, business, text, approved: false, created: F.serverTimestamp()});
+        open(`<h3 id="dlgTitle">Спасибо!</h3><p class="ok">Отзыв отправлен. Он появится на сайте после проверки.</p><button class="btn btn--ink" type="button" data-close>Готово</button>`);
+        loadPending();
+      } catch (err) { $("#rErr").textContent = msg(err); btn.disabled = false; }
+    };
+  };
+  const route = () => { const u = auth.currentUser; if (!u) showAuth("reg"); else if (!u.emailVerified) showVerify(u); else showForm(u); };
+  body.addEventListener("click", async e => { if (e.target.closest("[data-out]")) { await A.signOut(auth); dlg.close(); } });
+  $$("[data-open-review]").forEach(b => b.addEventListener("click", route));
+  A.onAuthStateChanged(auth, () => loadPending().catch(console.warn));
+  loadPublic();
+  // вернулся по ссылке из письма
+  if (location.hash === "#reviews" && /mode=verifyEmail|reviews/.test(location.href)) A.onAuthStateChanged(auth, u => { if (u && sessionStorage.getItem("rvBack") !== "1") { sessionStorage.setItem("rvBack", "1"); u.reload().then(() => u.emailVerified && route()); } });
+}
+</script>
 </body>
 </html>
